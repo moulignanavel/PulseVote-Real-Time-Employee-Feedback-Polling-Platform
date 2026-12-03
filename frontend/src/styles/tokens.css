@@ -1,0 +1,117 @@
+/* ============================================================================
+ * PulseVote Design Tokens
+ * Inspired by modern enterprise SaaS precision (Linear / Stripe / Vercel)
+ * Light theme is primary; `.dark` class provides the dark theme foundation.
+ * ============================================================================ */
+
+:root {
+  /* --- Surface & Neutral Palette --- */
+  --pv-bg-canvas: #f8fafc;
+  --pv-bg-surface: #ffffff;
+  --pv-bg-subtle: #f1f5f9;
+  --pv-bg-muted: #e2e8f0;
+  --pv-bg-overlay: rgba(15, 23, 42, 0.45);
+
+  /* --- Text Hierarchy --- */
+  --pv-text-primary: #0f172a;
+  --pv-text-secondary: #475569;
+  --pv-text-muted: #526075;
+  --pv-text-inverse: #ffffff;
+
+  /* --- Borders --- */
+  --pv-border-subtle: #e2e8f0;
+  --pv-border-default: #cbd5e1;
+  --pv-border-strong: #94a3b8;
+
+  /* --- Brand Accent (Deep Indigo / Violet) --- */
+  --pv-accent-primary: #4f46e5;
+  --pv-accent-primary-hover: #4338ca;
+  --pv-accent-primary-active: #3730a3;
+  --pv-accent-secondary: #6d28d9;
+  --pv-accent-soft: #eef2ff;
+  --pv-accent-soft-border: #c7d2fe;
+
+  /* --- Semantic Status --- */
+  --pv-success: #059669;
+  --pv-success-soft: #ecfdf5;
+  --pv-warning: #d97706;
+  --pv-warning-soft: #fffbeb;
+  --pv-danger: #dc2626;
+  --pv-danger-soft: #fef2f2;
+  --pv-info: #4f46e5;
+  --pv-info-soft: #eef2ff;
+
+  /* --- Typography --- */
+  --pv-font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --pv-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* --- Spacing Scale (4px base grid) --- */
+  --pv-space-1: 0.25rem;
+  --pv-space-2: 0.5rem;
+  --pv-space-3: 0.75rem;
+  --pv-space-4: 1rem;
+  --pv-space-5: 1.25rem;
+  --pv-space-6: 1.5rem;
+  --pv-space-8: 2rem;
+  --pv-space-10: 2.5rem;
+  --pv-space-12: 3rem;
+
+  /* --- Border Radius --- */
+  --pv-radius-xs: 0.25rem;
+  --pv-radius-sm: 0.375rem;
+  --pv-radius-md: 0.5rem;
+  --pv-radius-lg: 0.75rem;
+  --pv-radius-xl: 1rem;
+  --pv-radius-full: 9999px;
+
+  /* --- Elevation Shadows --- */
+  --pv-shadow-xs: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
+  --pv-shadow-sm: 0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
+  --pv-shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+  --pv-shadow-lg: 0 16px 32px -8px rgba(15, 23, 42, 0.14), 0 4px 12px -4px rgba(15, 23, 42, 0.06);
+  --pv-focus-ring: 0 0 0 3px rgba(79, 70, 229, 0.22);
+
+  /* --- Transitions --- */
+  --pv-transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --pv-transition-base: 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  --pv-transition-slow: 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark {
+  --pv-bg-canvas: #090b10;
+  --pv-bg-surface: #11141c;
+  --pv-bg-subtle: #181c27;
+  --pv-bg-muted: #232938;
+  --pv-bg-overlay: rgba(2, 6, 23, 0.72);
+
+  --pv-text-primary: #f8fafc;
+  --pv-text-secondary: #cbd5e1;
+  --pv-text-muted: #94a3b8;
+  --pv-text-inverse: #0f172a;
+
+  --pv-border-subtle: #1e2433;
+  --pv-border-default: #2d3548;
+  --pv-border-strong: #475569;
+
+  --pv-accent-primary: #6366f1;
+  --pv-accent-primary-hover: #818cf8;
+  --pv-accent-primary-active: #4f46e5;
+  --pv-accent-secondary: #8b5cf6;
+  --pv-accent-soft: rgba(99, 102, 241, 0.14);
+  --pv-accent-soft-border: rgba(129, 140, 248, 0.32);
+
+  --pv-success: #34d399;
+  --pv-success-soft: rgba(16, 185, 129, 0.14);
+  --pv-warning: #fbbf24;
+  --pv-warning-soft: rgba(245, 158, 11, 0.14);
+  --pv-danger: #f87171;
+  --pv-danger-soft: rgba(239, 68, 68, 0.14);
+  --pv-info: #818cf8;
+  --pv-info-soft: rgba(99, 102, 241, 0.14);
+
+  --pv-shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --pv-shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.4);
+  --pv-shadow-md: 0 6px 16px -4px rgba(0, 0, 0, 0.5);
+  --pv-shadow-lg: 0 20px 36px -8px rgba(0, 0, 0, 0.65);
+  --pv-focus-ring: 0 0 0 3px rgba(129, 140, 248, 0.3);
+}
