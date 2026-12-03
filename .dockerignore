@@ -1,0 +1,11 @@
+.git
+.env
+.env.*
+!.env.example
+frontend
+docs
+backend/bin
+backend/.env
+backend/*.exe
+*.exe
+*.log
