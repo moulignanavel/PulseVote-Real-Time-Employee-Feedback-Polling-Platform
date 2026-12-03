@@ -4,6 +4,11 @@ PulseVote is a full-stack SaaS polling and employee engagement platform designed
 
 Built with a **React + Vite + Tailwind CSS** frontend and a **Go + Gin + MongoDB + Redis + Gorilla WebSocket** backend, PulseVote handles everything from private poll authoring and Google OAuth authentication to sub-second multi-viewer WebSocket result broadcasting.
 
+### Live Deployment
+- **Live Website (Vercel Frontend):** https://pulse-vote-real-time-employee-feedb.vercel.app
+- **Backend API & Health Probe (Render):** https://pulsevote-api-dfyt.onrender.com/api/v1/health
+- **GitHub Repository:** https://github.com/moulignanavel/PulseVote-Real-Time-Employee-Feedback-Polling-Platform
+
 ---
 
 ## Table of Contents
