@@ -9,18 +9,18 @@
 
 | Deliverable | URL / Value | Status |
 | :--- | :--- | :--- |
-| **Public GitHub Repository URL** | `https://github.com/moulignanavel/PulseVote-Real-Time-Employee-Feedback-Polling-Platform` | Pushed to `main` |
-| **Live Deployed Application URL** | `Pending — frontend/backend not yet deployed to Vercel/Render` | Pending |
-| **Backend Health Probe URL** | `Pending — <backend-url>/api/v1/health` | Pending |
+| **Public GitHub Repository URL** | `https://github.com/moulignanavel/PulseVote-Real-Time-Employee-Feedback-Polling-Platform` | Live on `main` |
+| **Live Deployed Application URL** | `https://pulse-vote-real-time-employee-feedb.vercel.app` | Verified Live |
+| **Backend Health Probe URL** | `https://pulsevote-api-dfyt.onrender.com/api/v1/health` | Verified Live (`mongodb: connected`, `redis: connected`, `websocket: active`) |
 | **Demo Video URL (3–5 min)** | `Pending — record using docs/DEMO_SCRIPT.md and upload` | Pending |
 
 ---
 
 ## 2. Core Technical Verification
 
-- [ ] **GitHub Repository Accessible:** Confirm the repository is **Public**, contains clean commit history, and renders [README.md](../README.md) accurately. *(Pending manual `git init`, commit, and push)*
-- [ ] **Live Public Application Works:** Confirm `/`, `/login`, `/polls/create`, `/poll/:shareId`, and `/poll/:shareId/results` work end-to-end on the deployed HTTPS domain (with `wss://` WebSocket updates). *(Pending cloud deployment)*
-- [x] **Redis & WebSockets Genuinely Used:** Verified locally with Go + Memurai Redis (`AtomicIncrementIfSynced` Lua counters, Redis Pub/Sub `pulsevote:events`, JTI revocation, Gorilla WebSocket Hub `results_snapshot` + `poll_update`, and automatic MongoDB reconciliation on cache miss/eviction).
+- [x] **GitHub Repository Accessible:** Repository pushed to `main` at https://github.com/moulignanavel/PulseVote-Real-Time-Employee-Feedback-Polling-Platform. *(Confirm repository visibility is set to Public in GitHub Settings.)*
+- [x] **Live Public Application Works:** Verified `https://pulse-vote-real-time-employee-feedb.vercel.app` (`/` and SPA `/poll/:shareId/results` HTTP `200`), cross-site `HttpOnly; Secure; SameSite=None` auth, poll creation, anonymous voting, `wss://` real-time updates, duplicate rejection, close/expiry, and Redis JTI logout revocation.
+- [x] **Redis & WebSockets Genuinely Used:** Verified on both local Redis and live Upstash TLS Redis (`rediss://`) + Render Go WebSocket Hub (`wss://pulsevote-api-dfyt.onrender.com/ws/polls/:shareId`).
 - [x] **No Secrets Exposed in Repo/Templates:** Confirmed `.env`, `frontend/.env`, and `frontend/.env.local` are excluded via [.gitignore](../.gitignore), while [.env.example](../.env.example), [frontend/.env.example](../frontend/.env.example), and [render.yaml](../render.yaml) contain only safe placeholders. *(Re-verify `git status` before your first `git push`!)*
 
 ---
@@ -30,12 +30,10 @@
 - [x] **Frontend SPA Rewrite Config Added:** [frontend/vercel.json](../frontend/vercel.json) rewrites client routes (`/poll/:shareId`, `/poll/:shareId/results`, `/dashboard`) cleanly to `/index.html`.
 - [x] **Backend Container & Blueprint Ready:** [backend/Dockerfile](../backend/Dockerfile) builds a multi-stage Go static binary and [render.yaml](../render.yaml) defines production Render service configuration.
 - [x] **Cross-Origin Cookie & TLS Redis Support:** [backend/config/config.go](../backend/config/config.go) and [backend/repository/redis_store.go](../backend/repository/redis_store.go) support `COOKIE_SAME_SITE=none` (with `COOKIE_SECURE=true`) and `REDIS_URL=rediss://...` for Upstash/managed TLS Redis.
-- [ ] **Production Hosting Setup & Smoke Test:** Complete manual steps below before submitting:
-  1. Provision production Redis (e.g., Upstash `rediss://...` or Render Key Value) and confirm MongoDB Atlas Network Access allows the backend provider's outbound IPs (`0.0.0.0/0` or static NAT).
-  2. Deploy `backend/` using [backend/Dockerfile](../backend/Dockerfile) / [render.yaml](../render.yaml) with `APP_ENV=production`, strong `JWT_SECRET` (32+ chars), `MONGO_URI`, `REDIS_URL`, `CORS_ALLOWED_ORIGINS`, `FRONTEND_URL`, `COOKIE_SECURE=true`, `COOKIE_SAME_SITE=none`, and production Google OAuth values.
-  3. Deploy `frontend/` to Vercel (Root Directory: `frontend`) with `VITE_API_BASE_URL=https://<backend-domain>/api/v1` and `VITE_WS_BASE_URL=wss://<backend-domain>/ws`.
-  4. Add `https://<frontend-domain>` (Authorized JS origin) and `https://<backend-domain>/api/v1/auth/google/callback` (Authorized redirect URI) in Google Cloud Console.
-  5. Test all 10 live workflows (landing, auth, poll create, copy link, QR scan from phone on mobile data, multi-browser `wss://` live updates, refresh persistence, close/expiration, mobile viewport, and browser DevTools console with zero errors) on the public URLs and update Section 1 above.
+- [x] **Production Hosting Setup & Live Verification Completed:**
+  1. Upstash TLS Redis (`rediss://...`), MongoDB Atlas, Render Docker API (`https://pulsevote-api-dfyt.onrender.com`), and Vercel React frontend (`https://pulse-vote-real-time-employee-feedb.vercel.app`) are live and connected.
+  2. Verified SPA routes, CORS headers, `SameSite=None; Secure` cookies, anonymous voting, multi-session `wss://` updates, duplicate/close/expiry rules, and logout revocation via `verify_production_e2e.mjs`.
+  3. **Remaining Manual Check:** Confirm Google Sign-In works end-to-end on `https://pulse-vote-real-time-employee-feedb.vercel.app/login` (with `https://pulse-vote-real-time-employee-feedb.vercel.app` and `https://pulsevote-api-dfyt.onrender.com/api/v1/auth/google/callback` added in Google Cloud Console).
 
 ---
 
